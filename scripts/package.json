@@ -1,0 +1,21 @@
+{
+  "name": "smart-village-data-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible LGD location directory builder, validator, and village statistics reconciliation tools",
+  "scripts": {
+    "inspect-raw": "node inspect-raw-lgd.mjs",
+    "build-directory": "node --max-old-space-size=4096 build-location-directory.mjs",
+    "build-index": "node --max-old-space-size=4096 build-location-index.mjs",
+    "validate-directory": "node --max-old-space-size=4096 validate-location-directory.mjs",
+    "reconcile-stats": "node reconcile-village-stats.mjs",
+    "import-census-dchb": "node --max-old-space-size=4096 import-census-dchb-stats.mjs",
+    "test-reconciliation": "node test-reconciliation.mjs"
+  },
+  "dependencies": {
+    "hyparquet": "^1.17.1",
+    "hyparquet-compressors": "^1.1.1",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-11-24T17:50:26.489Z",
+  "sourceObservedOn": "2026-11-24",
+  "stateFilter": "ALL_INDIA",
+  "rawCounts": {
+    "states": 36,
+    "districts": 790,
+    "subdistricts": 7112,
+    "villages": 677707
+  },
+  "excludedRecords": [],
+  "anomalies": {
+    "missingRequiredField": 0,
+    "duplicateVillageCode": 0,
+    "parentHierarchyMismatch": 0,
+    "unknownParentCode": 0
+  },
+  "outputCounts": {
+    "states": 35,
+    "districts": 787,
+    "subdistricts": 7102,
+    "villages": 677707
+  },
+  "outputFile": "village_location_directory.xlsx",
+  "elapsedSeconds": 40.99
+}

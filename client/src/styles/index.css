@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy-900: #10263d;
+  --color-navy-800: #16324f;
+  --color-navy-700: #1d3e61;
+  --color-marigold-600: #d97706;
+  --color-marigold-500: #f59e0b;
+  --color-green-700: #15803d;
+  --color-teal-700: #166370;
+  --color-canvas: #f6f5f0;
+  --color-surface: #ffffff;
+  --color-subtle: #efece3;
+  --color-border: #dfd9cc;
+  --color-ink-primary: #152230;
+  --color-ink-secondary: #4b5b6b;
+}
+
+.dawn-accent-bar {
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 48%, #15803d 100%);
+}
+
+.bg-dawn-hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0.05) 38%, transparent 65%),
+    linear-gradient(125deg, #10263d 0%, #16324f 58%, #1f4468 100%);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif;
+    color: var(--color-ink-primary);
+    background-color: var(--color-canvas);
+  }
+
+  html[lang='hi'] {
+    line-height: 1.65;
+  }
+
+  html[lang='kn'] {
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

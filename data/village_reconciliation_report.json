@@ -1,0 +1,414 @@
+{
+  "generatedAt": "2026-11-25T15:04:05.688Z",
+  "sourceFiles": [
+    "DH_2011_DCHB_Village_Release_2900.xlsx"
+  ],
+  "summary": {
+    "matchedCount": 29123,
+    "ambiguousCount": 0,
+    "unmatchedCount": 217
+  },
+  "ambiguousSample": [],
+  "unmatchedSample": [
+    {
+      "excelRowNumber": 7,
+      "census_2011_code": "597119",
+      "sourceVillageName": "Appachiwadi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Chikodi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 73,
+      "census_2011_code": "597185",
+      "sourceVillageName": "Manjariwadi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Chikodi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 576,
+      "census_2011_code": "597688",
+      "sourceVillageName": "Jafarwadi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 577,
+      "census_2011_code": "597689",
+      "sourceVillageName": "Devagiri",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 581,
+      "census_2011_code": "597693",
+      "sourceVillageName": "Bendi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 584,
+      "census_2011_code": "597696",
+      "sourceVillageName": "Dharanatti",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 593,
+      "census_2011_code": "597705",
+      "sourceVillageName": "Karvinkumpi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 607,
+      "census_2011_code": "597719",
+      "sourceVillageName": "Basurte",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 618,
+      "census_2011_code": "597730",
+      "sourceVillageName": "Kavlewadi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 628,
+      "census_2011_code": "597740",
+      "sourceVillageName": "Janewadi",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Belgaum",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 986,
+      "census_2011_code": "598111",
+      "sourceVillageName": "Yettinkeri",
+      "sourceDistrict": "Belgaum",
+      "sourceSubdistrict": "Sampgaon",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 1928,
+      "census_2011_code": "599056",
+      "sourceVillageName": "Tikota",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Bijapur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 1929,
+      "census_2011_code": "599057",
+      "sourceVillageName": "Rampur",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Bijapur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 2243,
+      "census_2011_code": "599371",
+      "sourceVillageName": "Chikka Kokatnur",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Sindgi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 2263,
+      "census_2011_code": "599391",
+      "sourceVillageName": "Chandnagar",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Sindgi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 2269,
+      "census_2011_code": "599397",
+      "sourceVillageName": "Sevalal Nagar",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Sindgi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 2275,
+      "census_2011_code": "599403",
+      "sourceVillageName": "Shantinagar",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Sindgi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 2279,
+      "census_2011_code": "599407",
+      "sourceVillageName": "Indiranagar",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Sindgi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 2286,
+      "census_2011_code": "599414",
+      "sourceVillageName": "Tirupatinagar",
+      "sourceDistrict": "Bijapur",
+      "sourceSubdistrict": "Sindgi",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 3100,
+      "census_2011_code": "600229",
+      "sourceVillageName": "Indira Nagar",
+      "sourceDistrict": "Bidar",
+      "sourceSubdistrict": "Bidar",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 3117,
+      "census_2011_code": "600246",
+      "sourceVillageName": "Gandhi Nagar",
+      "sourceDistrict": "Bidar",
+      "sourceSubdistrict": "Bidar",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 3424,
+      "census_2011_code": "600556",
+      "sourceVillageName": "Timmapur",
+      "sourceDistrict": "Raichur",
+      "sourceSubdistrict": "Devadurga",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 5129,
+      "census_2011_code": "602264",
+      "sourceVillageName": "Bommarsikoppa",
+      "sourceDistrict": "Dharwad",
+      "sourceSubdistrict": "Dharwad",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 5549,
+      "census_2011_code": "602686",
+      "sourceVillageName": "Konda (Haliyal)",
+      "sourceDistrict": "Uttara Kannada",
+      "sourceSubdistrict": "Supa",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 5562,
+      "census_2011_code": "602699",
+      "sourceVillageName": "Khodli",
+      "sourceDistrict": "Uttara Kannada",
+      "sourceSubdistrict": "Supa",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 6814,
+      "census_2011_code": "603962",
+      "sourceVillageName": "Ibrahimpur",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Shiggaon",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 6815,
+      "census_2011_code": "603963",
+      "sourceVillageName": "Sadashivapeth",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Shiggaon",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 6926,
+      "census_2011_code": "604074",
+      "sourceVillageName": "Sivajipur",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Hangal",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 6951,
+      "census_2011_code": "604099",
+      "sourceVillageName": "Basavanagara",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Hangal",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 6985,
+      "census_2011_code": "604133",
+      "sourceVillageName": "Ajagundikoppa",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Hangal",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7123,
+      "census_2011_code": "604271",
+      "sourceVillageName": "Hulyala",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Haveri",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7204,
+      "census_2011_code": "604352",
+      "sourceVillageName": "Ningapur",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Hirekerur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7267,
+      "census_2011_code": "604415",
+      "sourceVillageName": "Sevalayanagar",
+      "sourceDistrict": "Haveri",
+      "sourceSubdistrict": "Hirekerur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7585,
+      "census_2011_code": "604735",
+      "sourceVillageName": "Seetharama Tanda",
+      "sourceDistrict": "Bellary",
+      "sourceSubdistrict": "Hospet",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7808,
+      "census_2011_code": "604958",
+      "sourceVillageName": "Ramanmalai Block (F)",
+      "sourceDistrict": "Bellary",
+      "sourceSubdistrict": "Sandur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7809,
+      "census_2011_code": "604959",
+      "sourceVillageName": "North Eastern Block(F)",
+      "sourceDistrict": "Bellary",
+      "sourceSubdistrict": "Sandur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7810,
+      "census_2011_code": "604960",
+      "sourceVillageName": "Donimalai (F)",
+      "sourceDistrict": "Bellary",
+      "sourceSubdistrict": "Sandur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 7811,
+      "census_2011_code": "604961",
+      "sourceVillageName": "Swamymalai Block (F)",
+      "sourceDistrict": "Bellary",
+      "sourceSubdistrict": "Sandur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 8427,
+      "census_2011_code": "605580",
+      "sourceVillageName": "Sevapura",
+      "sourceDistrict": "Chitradurga",
+      "sourceSubdistrict": "Chitradurga",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 9062,
+      "census_2011_code": "606217",
+      "sourceVillageName": "Sarkari Vasana",
+      "sourceDistrict": "Davanagere",
+      "sourceSubdistrict": "Harihar",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13342,
+      "census_2011_code": "610523",
+      "sourceVillageName": "Doddahalli",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13347,
+      "census_2011_code": "610528",
+      "sourceVillageName": "Yellappanayakanahalli",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13349,
+      "census_2011_code": "610530",
+      "sourceVillageName": "Megalapalya",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13364,
+      "census_2011_code": "610545",
+      "sourceVillageName": "Lingadahalli",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13409,
+      "census_2011_code": "610590",
+      "sourceVillageName": "Indiranagar",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13455,
+      "census_2011_code": "610636",
+      "sourceVillageName": "Roopa",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13482,
+      "census_2011_code": "610663",
+      "sourceVillageName": "Bodarahalli",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Pavagada",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13706,
+      "census_2011_code": "610887",
+      "sourceVillageName": "Hosakote",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Madhugiri",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 13711,
+      "census_2011_code": "610892",
+      "sourceVillageName": "Bandenahalli",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Madhugiri",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    },
+    {
+      "excelRowNumber": 14283,
+      "census_2011_code": "611464",
+      "sourceVillageName": "Aralihalli",
+      "sourceDistrict": "Tumkur",
+      "sourceSubdistrict": "Tumkur",
+      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+    }
+  ]
+}

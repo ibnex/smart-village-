@@ -1,0 +1,35 @@
+{
+  "name": "smart-village-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend REST API and Socket.IO server for Smart Village Informatics & Development Dashboard",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed:admin": "node src/scripts/seedSuperAdmin.js",
+    "test": "node --test src/tests/*.test.js",
+    "test:live": "node src/tests/live.atlas.smoke.mjs",
+    "test:phase5": "node --test src/tests/phase5.auth.test.js",
+    "test:phase6": "node --test src/tests/phase6.village.test.js",
+    "test:phase7": "node --test src/tests/phase7.projects.test.js",
+    "test:phase8": "node --test src/tests/phase8.complaints.test.js",
+    "test:phase9": "node --test src/tests/phase9.notifications.test.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cloudinary": "^2.5.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.8.1",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.1"
+  }
+}

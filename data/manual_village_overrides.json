@@ -1,0 +1,4 @@
+{
+  "_description": "Verified manual mappings for ambiguous or unmatched village statistics rows. Keys can be '<excelRowNumber>:<normalized_village_name>' or exact source village name; values must be official LGD village_code strings.",
+  "mappings": {}
+}

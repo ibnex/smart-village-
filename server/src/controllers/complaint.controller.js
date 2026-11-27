@@ -35,6 +35,9 @@ export function serializeComplaint(doc, viewer) {
     category: doc.category,
     otherCategoryText: doc.category === 'OTHER' ? doc.otherCategoryText || '' : '',
     description: doc.description,
+    areaLocality: doc.areaLocality || '',
+    nearbyLandmark: doc.nearbyLandmark || '',
+    additionalDirections: doc.additionalDirections || '',
     visibility: doc.visibility,
     hasPhoto: Boolean(doc.photo?.publicId),
     photoUrl: doc.photo?.publicId ? generateAuthorizedPhotoUrl(doc.photo) : null,
@@ -65,7 +68,15 @@ export function serializeComplaint(doc, viewer) {
 }
 
 export async function createComplaint(req, res) {
-  const { category, otherCategoryText, description, visibility } = req.body;
+  const {
+    category,
+    otherCategoryText,
+    description,
+    areaLocality,
+    nearbyLandmark,
+    additionalDirections,
+    visibility
+  } = req.body;
   const villageId = req.user.villageId;
 
   let photoMeta = null;
@@ -88,6 +99,9 @@ export async function createComplaint(req, res) {
     category,
     otherCategoryText: category === 'OTHER' ? otherCategoryText : '',
     description,
+    areaLocality: areaLocality || '',
+    nearbyLandmark: nearbyLandmark || '',
+    additionalDirections: additionalDirections || '',
     visibility,
     photo: photoMeta,
     status: 'SUBMITTED',

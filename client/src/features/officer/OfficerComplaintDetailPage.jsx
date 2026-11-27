@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, Phone, Trash2, User } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MapPin, Phone, Trash2, User } from 'lucide-react';
 import { OfficerLayout } from '../../components/layout/OfficerLayout';
 import { Card, CardHeader } from '../../components/ui/Card';
 import { Select, Textarea } from '../../components/ui/Input';
@@ -127,6 +127,35 @@ export function OfficerComplaintDetailPage() {
                 </div>
               </div>
             </div>
+
+            {(complaint.areaLocality || complaint.nearbyLandmark || complaint.additionalDirections) && (
+              <div className="mt-4 rounded-civic border border-border bg-canvas/70 p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-marigold-700">
+                  <MapPin className="h-3.5 w-3.5" />
+                  Location Details
+                </div>
+                <dl className="mt-2.5 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
+                  {complaint.areaLocality && (
+                    <div>
+                      <dt className="text-ink-secondary">Area / Street / Locality</dt>
+                      <dd className="mt-0.5 font-semibold text-navy-900">{complaint.areaLocality}</dd>
+                    </div>
+                  )}
+                  {complaint.nearbyLandmark && (
+                    <div>
+                      <dt className="text-ink-secondary">Nearby Landmark</dt>
+                      <dd className="mt-0.5 font-semibold text-navy-900">{complaint.nearbyLandmark}</dd>
+                    </div>
+                  )}
+                  {complaint.additionalDirections && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-ink-secondary">Additional Directions</dt>
+                      <dd className="mt-0.5 whitespace-pre-line text-ink-primary">{complaint.additionalDirections}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
 
             <div className="mt-4">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Description</h2>

@@ -94,6 +94,24 @@ const complaintSchema = new mongoose.Schema(
       minlength: 10,
       maxlength: 2000
     },
+    areaLocality: {
+      type: String,
+      trim: true,
+      maxlength: 200,
+      default: ''
+    },
+    nearbyLandmark: {
+      type: String,
+      trim: true,
+      maxlength: 200,
+      default: ''
+    },
+    additionalDirections: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+      default: ''
+    },
     visibility: {
       type: String,
       required: true,

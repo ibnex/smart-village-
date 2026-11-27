@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Globe2, ImagePlus, Lock, Trash2 } from 'lucide-react';
+import { Globe2, ImagePlus, Lock, MapPin, Trash2 } from 'lucide-react';
 import { CitizenLayout } from '../../components/layout/CitizenLayout';
 import { PageHeader } from '../../components/ui/States';
 import { Card } from '../../components/ui/Card';
@@ -20,6 +20,9 @@ const complaintSchema = z
     category: z.string().min(1, 'Please select a complaint category.'),
     otherCategoryText: z.string().trim().optional(),
     description: z.string().trim().min(10, 'Describe the issue clearly (at least 10 characters).').max(2000),
+    areaLocality: z.string().trim().min(2, 'Area / Street / Locality is required.').max(200),
+    nearbyLandmark: z.string().trim().min(2, 'Nearby Landmark is required.').max(200),
+    additionalDirections: z.string().trim().max(500).optional(),
     visibility: z.enum(['public', 'private'])
   })
   .refine(
@@ -46,7 +49,15 @@ export function RaiseComplaintPage() {
     formState: { errors, isSubmitting }
   } = useForm({
     resolver: zodResolver(complaintSchema),
-    defaultValues: { category: '', otherCategoryText: '', description: '', visibility: 'public' }
+    defaultValues: {
+      category: '',
+      otherCategoryText: '',
+      description: '',
+      areaLocality: '',
+      nearbyLandmark: '',
+      additionalDirections: '',
+      visibility: 'public'
+    }
   });
 
   const selectedCategory = watch('category');
@@ -79,6 +90,9 @@ export function RaiseComplaintPage() {
         fd.append('category', values.category);
         if (values.category === 'OTHER') fd.append('otherCategoryText', values.otherCategoryText || '');
         fd.append('description', values.description);
+        fd.append('areaLocality', values.areaLocality);
+        fd.append('nearbyLandmark', values.nearbyLandmark);
+        if (values.additionalDirections) fd.append('additionalDirections', values.additionalDirections);
         fd.append('visibility', values.visibility);
         fd.append('photo', photoFile);
         response = await api.post('/complaints', fd);
@@ -133,6 +147,40 @@ export function RaiseComplaintPage() {
             error={errors.description?.message}
             {...register('description')}
           />
+
+          <div className="space-y-4 rounded-civic border border-border bg-canvas/70 p-4 sm:p-5">
+            <div className="flex items-center gap-2 border-b border-border pb-2.5">
+              <MapPin className="h-4 w-4 text-marigold-700" />
+              <h2 className="font-display text-sm font-bold text-navy-900">
+                {t('complaints.locationSectionTitle')}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Input
+                label={t('complaints.areaLocalityLabel')}
+                required
+                placeholder="e.g. Gandhi Nagar, 2nd Cross"
+                error={errors.areaLocality?.message}
+                {...register('areaLocality')}
+              />
+              <Input
+                label={t('complaints.nearbyLandmarkLabel')}
+                required
+                placeholder="e.g. Near Government School"
+                error={errors.nearbyLandmark?.message}
+                {...register('nearbyLandmark')}
+              />
+            </div>
+
+            <Textarea
+              label={t('complaints.additionalDirectionsLabel')}
+              rows={3}
+              placeholder="e.g. Behind the school, beside the water tank"
+              error={errors.additionalDirections?.message}
+              {...register('additionalDirections')}
+            />
+          </div>
 
           <div className="space-y-2">
             <p className="text-sm font-medium text-ink-primary">{t('complaints.visibilityLabel')}</p>

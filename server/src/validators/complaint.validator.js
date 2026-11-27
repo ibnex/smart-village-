@@ -10,6 +10,22 @@ export const createComplaintSchema = z
       .trim()
       .min(10, 'Description must be at least 10 characters.')
       .max(2000, 'Description must not exceed 2000 characters.'),
+    areaLocality: z
+      .string()
+      .trim()
+      .min(2, 'Area / Street / Locality is required.')
+      .max(200, 'Area / Street / Locality must not exceed 200 characters.'),
+    nearbyLandmark: z
+      .string()
+      .trim()
+      .min(2, 'Nearby Landmark is required.')
+      .max(200, 'Nearby Landmark must not exceed 200 characters.'),
+    additionalDirections: z
+      .string()
+      .trim()
+      .max(500, 'Additional Directions must not exceed 500 characters.')
+      .optional()
+      .default(''),
     visibility: z.enum(COMPLAINT_VISIBILITIES).default('public')
   })
   .refine((d) => d.category !== 'OTHER' || d.otherCategoryText.length >= 3, {

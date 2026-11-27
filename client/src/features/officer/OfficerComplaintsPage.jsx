@@ -92,6 +92,11 @@ export function OfficerComplaintsPage() {
                   <h2 className="mt-1.5 font-display text-sm font-bold text-navy-900">
                     {getCategoryLabel(c.category, c.otherCategoryText)}
                   </h2>
+                  {(c.areaLocality || c.nearbyLandmark) && (
+                    <p className="mt-1 text-xs font-medium text-navy-700">
+                      {[c.areaLocality, c.nearbyLandmark].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
                   <p className="mt-1 line-clamp-2 text-xs text-ink-secondary">{c.description}</p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
                     <span className="font-medium text-ink-primary">{c.citizenName}</span>
@@ -121,6 +126,11 @@ export function OfficerComplaintsPage() {
                       <td className="px-4 py-3.5">
                         <p className="text-xs font-bold text-civicTeal-700">{c.complaintNumber}</p>
                         <p className="font-semibold text-navy-900">{getCategoryLabel(c.category, c.otherCategoryText)}</p>
+                        {(c.areaLocality || c.nearbyLandmark) && (
+                          <p className="mt-0.5 text-xs text-ink-secondary">
+                            {[c.areaLocality, c.nearbyLandmark].filter(Boolean).join(' · ')}
+                          </p>
+                        )}
                       </td>
                       <td className="px-4 py-3.5">
                         <p className="font-medium text-ink-primary">{c.citizenName}</p>

@@ -37,22 +37,47 @@ test('Image upload magic-byte verification accepts real headers and rejects spoo
   assert.equal(matchesImageMagicBytes(spoofedHtml, 'image/jpeg'), false);
 });
 
-test('Complaint validators enforce OTHER text and mandatory deletion reason', () => {
+test('Complaint validators enforce OTHER text, required location fields, and mandatory deletion reason', () => {
   const badOther = createComplaintSchema.safeParse({
     category: 'OTHER',
     otherCategoryText: '',
     description: 'Some valid description over ten characters.',
+    areaLocality: 'Gandhi Nagar, 2nd Cross',
+    nearbyLandmark: 'Near Government School',
     visibility: 'public'
   });
   assert.equal(badOther.success, false);
+
+  const missingLocation = createComplaintSchema.safeParse({
+    category: 'WATER_SUPPLY',
+    description: 'Pipeline burst near the main cross road.',
+    visibility: 'public'
+  });
+  assert.equal(missingLocation.success, false);
 
   const goodOther = createComplaintSchema.safeParse({
     category: 'OTHER',
     otherCategoryText: 'Community Hall Roof',
     description: 'Roof leaks heavily during rain inside community hall.',
+    areaLocality: 'Gandhi Nagar, 2nd Cross',
+    nearbyLandmark: 'Near Government School',
+    additionalDirections: 'Behind the school, beside the water tank',
     visibility: 'private'
   });
   assert.equal(goodOther.success, true);
+  assert.equal(goodOther.data.areaLocality, 'Gandhi Nagar, 2nd Cross');
+  assert.equal(goodOther.data.nearbyLandmark, 'Near Government School');
+  assert.equal(goodOther.data.additionalDirections, 'Behind the school, beside the water tank');
+
+  const withoutOptionalDirections = createComplaintSchema.safeParse({
+    category: 'WATER_SUPPLY',
+    description: 'Water supply valve broken since yesterday.',
+    areaLocality: 'Ward 2 Main Road',
+    nearbyLandmark: 'Opposite Gram Panchayat Office',
+    visibility: 'public'
+  });
+  assert.equal(withoutOptionalDirections.success, true);
+  assert.equal(withoutOptionalDirections.data.additionalDirections, '');
 
   assert.equal(softDeleteComplaintSchema.safeParse({ deletionReason: 'bad' }).success, false);
   assert.equal(
@@ -152,12 +177,18 @@ test('Complaint lifecycle enforces public anonymization, private isolation, dire
           category: 'WATER_SUPPLY',
           otherCategoryText: '',
           description: 'Overhead tank pipe leaking near east lane.',
+          areaLocality: 'Gandhi Nagar, 2nd Cross',
+          nearbyLandmark: 'Near Government School',
+          additionalDirections: 'Behind the school, beside the water tank',
           visibility: 'public'
         }
       },
       pubRes
     );
     assert.equal(pubRes.statusCode, 201);
+    assert.equal(pubRes.body.data.complaint.areaLocality, 'Gandhi Nagar, 2nd Cross');
+    assert.equal(pubRes.body.data.complaint.nearbyLandmark, 'Near Government School');
+    assert.equal(pubRes.body.data.complaint.additionalDirections, 'Behind the school, beside the water tank');
     const pubId = pubRes.body.data.complaint.id;
 
     const privRes = createMockRes();
@@ -168,6 +199,9 @@ test('Complaint lifecycle enforces public anonymization, private isolation, dire
           category: 'PUBLIC_SAFETY',
           otherCategoryText: '',
           description: 'Confidential street encroachment report behind plot 14.',
+          areaLocality: 'East Extension',
+          nearbyLandmark: 'Near Temple Road',
+          additionalDirections: '',
           visibility: 'private'
         }
       },

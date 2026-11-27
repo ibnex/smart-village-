@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { OfficerLayout } from '../../components/layout/OfficerLayout';
 import { EmptyState, ErrorState, PageHeader, SkeletonCard } from '../../components/ui/States';
 import { Card } from '../../components/ui/Card';
-import { Select } from '../../components/ui/Input';
+import { Input, Select } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { StatusBadge, VisibilityBadge } from '../../components/ui/Badge';
 import {
@@ -17,19 +18,22 @@ import {
 import { api, getApiErrorMessage } from '../../lib/api';
 
 export function OfficerComplaintsPage() {
+  const { t } = useTranslation();
   const [statusFilter, setStatusFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [visibilityFilter, setVisibilityFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['complaints', 'manage', statusFilter, categoryFilter, visibilityFilter],
+    queryKey: ['complaints', 'manage', statusFilter, categoryFilter, visibilityFilter, searchQuery.trim()],
     queryFn: async () =>
       (
         await api.get('/complaints/manage', {
           params: {
             status: statusFilter || undefined,
             category: categoryFilter || undefined,
-            visibility: visibilityFilter
+            visibility: visibilityFilter,
+            q: searchQuery.trim() || undefined
           }
         })
       ).data.data.complaints
@@ -45,7 +49,14 @@ export function OfficerComplaintsPage() {
         description="View and act on all public and private complaints submitted within your assigned village."
       />
 
-      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Input
+          label={t('complaints.searchLabel')}
+          type="search"
+          placeholder={t('complaints.searchPlaceholder')}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
         <Select label="Status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="">All statuses</option>
           {COMPLAINT_STATUSES.map((s) => (
@@ -72,9 +83,9 @@ export function OfficerComplaintsPage() {
       ) : complaints.length === 0 ? (
         <EmptyState
           title="No complaints match these filters"
-          description="Adjust your status, category, or visibility filters."
+          description="Adjust your search keyword, status, category, or visibility filters."
           action={
-            <Button variant="secondary" onClick={() => { setStatusFilter(''); setCategoryFilter(''); setVisibilityFilter('all'); }}>
+            <Button variant="secondary" onClick={() => { setStatusFilter(''); setCategoryFilter(''); setVisibilityFilter('all'); setSearchQuery(''); }}>
               Clear Filters
             </Button>
           }

@@ -238,3 +238,24 @@ export async function updateMyLanguage(req, res) {
     data: { user: await buildEnrichedProfile(req.userDoc) }
   });
 }
+
+export async function changeMyPassword(req, res) {
+  const { currentPassword, newPassword } = req.body;
+  const user = await User.findById(req.user.id).select('+passwordHash +refreshTokenHash');
+  if (!user) {
+    throw new AppError(401, 'UNAUTHORIZED', 'User account not found.');
+  }
+
+  const validCurrent = await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!validCurrent) {
+    throw new AppError(401, 'INVALID_CURRENT_PASSWORD', 'Current password is incorrect.');
+  }
+
+  user.passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
+  const session = await issueAuthSession(res, user);
+
+  return sendSuccess(res, {
+    message: 'Password updated successfully.',
+    data: session
+  });
+}

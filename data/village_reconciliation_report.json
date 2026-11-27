@@ -1,414 +1,534 @@
 {
-  "generatedAt": "2026-11-25T15:04:05.688Z",
-  "sourceFiles": [
-    "DH_2011_DCHB_Village_Release_2900.xlsx"
-  ],
+  "generatedAt": "2026-11-27T11:39:10.736Z",
+  "source": "Census of India 2011 — District Census Handbook (DCHB) Village Directory (censusindia.gov.in, GODL)",
   "summary": {
-    "matchedCount": 29123,
-    "ambiguousCount": 0,
-    "unmatchedCount": 217
+    "filesProcessed": 34,
+    "statesCovered": 34,
+    "rawCensusRows": 640496,
+    "matchedCount": 635733,
+    "ambiguousCount": 34,
+    "unmatchedCount": 4712,
+    "statsIndexSizeMB": 18.48
   },
-  "ambiguousSample": [],
-  "unmatchedSample": [
+  "stateCoverage": [
     {
-      "excelRowNumber": 7,
-      "census_2011_code": "597119",
-      "sourceVillageName": "Appachiwadi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Chikodi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "1",
+      "state_name": "Jammu And Kashmir",
+      "lgdVillages": 6857,
+      "matchedCensus2011Villages": 6105,
+      "coveragePercent": 89
     },
     {
-      "excelRowNumber": 73,
-      "census_2011_code": "597185",
-      "sourceVillageName": "Manjariwadi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Chikodi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "2",
+      "state_name": "Himachal Pradesh",
+      "lgdVillages": 21595,
+      "matchedCensus2011Villages": 20661,
+      "coveragePercent": 95.7
     },
     {
-      "excelRowNumber": 576,
-      "census_2011_code": "597688",
-      "sourceVillageName": "Jafarwadi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "3",
+      "state_name": "Punjab",
+      "lgdVillages": 13014,
+      "matchedCensus2011Villages": 12581,
+      "coveragePercent": 96.7
     },
     {
-      "excelRowNumber": 577,
-      "census_2011_code": "597689",
-      "sourceVillageName": "Devagiri",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "5",
+      "state_name": "Uttarakhand",
+      "lgdVillages": 17343,
+      "matchedCensus2011Villages": 16789,
+      "coveragePercent": 96.8
     },
     {
-      "excelRowNumber": 581,
-      "census_2011_code": "597693",
-      "sourceVillageName": "Bendi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "6",
+      "state_name": "Haryana",
+      "lgdVillages": 7090,
+      "matchedCensus2011Villages": 6805,
+      "coveragePercent": 96
     },
     {
-      "excelRowNumber": 584,
-      "census_2011_code": "597696",
-      "sourceVillageName": "Dharanatti",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "7",
+      "state_name": "Delhi",
+      "lgdVillages": 353,
+      "matchedCensus2011Villages": 102,
+      "coveragePercent": 28.9
     },
     {
-      "excelRowNumber": 593,
-      "census_2011_code": "597705",
-      "sourceVillageName": "Karvinkumpi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "8",
+      "state_name": "Rajasthan",
+      "lgdVillages": 52588,
+      "matchedCensus2011Villages": 44670,
+      "coveragePercent": 84.9
     },
     {
-      "excelRowNumber": 607,
-      "census_2011_code": "597719",
-      "sourceVillageName": "Basurte",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "9",
+      "state_name": "Uttar Pradesh",
+      "lgdVillages": 110295,
+      "matchedCensus2011Villages": 106771,
+      "coveragePercent": 96.8
     },
     {
-      "excelRowNumber": 618,
-      "census_2011_code": "597730",
-      "sourceVillageName": "Kavlewadi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "10",
+      "state_name": "Bihar",
+      "lgdVillages": 48927,
+      "matchedCensus2011Villages": 44874,
+      "coveragePercent": 91.7
     },
     {
-      "excelRowNumber": 628,
-      "census_2011_code": "597740",
-      "sourceVillageName": "Janewadi",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Belgaum",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "11",
+      "state_name": "Sikkim",
+      "lgdVillages": 485,
+      "matchedCensus2011Villages": 0,
+      "coveragePercent": 0
     },
     {
-      "excelRowNumber": 986,
-      "census_2011_code": "598111",
-      "sourceVillageName": "Yettinkeri",
-      "sourceDistrict": "Belgaum",
-      "sourceSubdistrict": "Sampgaon",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "12",
+      "state_name": "Arunachal Pradesh",
+      "lgdVillages": 5491,
+      "matchedCensus2011Villages": 5480,
+      "coveragePercent": 99.8
     },
     {
-      "excelRowNumber": 1928,
-      "census_2011_code": "599056",
-      "sourceVillageName": "Tikota",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Bijapur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "13",
+      "state_name": "Nagaland",
+      "lgdVillages": 1570,
+      "matchedCensus2011Villages": 1285,
+      "coveragePercent": 81.8
     },
     {
-      "excelRowNumber": 1929,
-      "census_2011_code": "599057",
-      "sourceVillageName": "Rampur",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Bijapur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "14",
+      "state_name": "Manipur",
+      "lgdVillages": 3850,
+      "matchedCensus2011Villages": 2365,
+      "coveragePercent": 61.4
     },
     {
-      "excelRowNumber": 2243,
-      "census_2011_code": "599371",
-      "sourceVillageName": "Chikka Kokatnur",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Sindgi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "15",
+      "state_name": "Mizoram",
+      "lgdVillages": 887,
+      "matchedCensus2011Villages": 616,
+      "coveragePercent": 69.4
     },
     {
-      "excelRowNumber": 2263,
-      "census_2011_code": "599391",
-      "sourceVillageName": "Chandnagar",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Sindgi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "16",
+      "state_name": "Tripura",
+      "lgdVillages": 898,
+      "matchedCensus2011Villages": 826,
+      "coveragePercent": 92
     },
     {
-      "excelRowNumber": 2269,
-      "census_2011_code": "599397",
-      "sourceVillageName": "Sevalal Nagar",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Sindgi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "17",
+      "state_name": "Meghalaya",
+      "lgdVillages": 7200,
+      "matchedCensus2011Villages": 6776,
+      "coveragePercent": 94.1
     },
     {
-      "excelRowNumber": 2275,
-      "census_2011_code": "599403",
-      "sourceVillageName": "Shantinagar",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Sindgi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "18",
+      "state_name": "Assam",
+      "lgdVillages": 29422,
+      "matchedCensus2011Villages": 26129,
+      "coveragePercent": 88.8
     },
     {
-      "excelRowNumber": 2279,
-      "census_2011_code": "599407",
-      "sourceVillageName": "Indiranagar",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Sindgi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "19",
+      "state_name": "West Bengal",
+      "lgdVillages": 41005,
+      "matchedCensus2011Villages": 40188,
+      "coveragePercent": 98
     },
     {
-      "excelRowNumber": 2286,
-      "census_2011_code": "599414",
-      "sourceVillageName": "Tirupatinagar",
-      "sourceDistrict": "Bijapur",
-      "sourceSubdistrict": "Sindgi",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "20",
+      "state_name": "Jharkhand",
+      "lgdVillages": 32737,
+      "matchedCensus2011Villages": 32186,
+      "coveragePercent": 98.3
     },
     {
-      "excelRowNumber": 3100,
-      "census_2011_code": "600229",
-      "sourceVillageName": "Indira Nagar",
-      "sourceDistrict": "Bidar",
-      "sourceSubdistrict": "Bidar",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "21",
+      "state_name": "Odisha",
+      "lgdVillages": 51800,
+      "matchedCensus2011Villages": 49630,
+      "coveragePercent": 95.8
     },
     {
-      "excelRowNumber": 3117,
-      "census_2011_code": "600246",
-      "sourceVillageName": "Gandhi Nagar",
-      "sourceDistrict": "Bidar",
-      "sourceSubdistrict": "Bidar",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "22",
+      "state_name": "Chhattisgarh",
+      "lgdVillages": 20650,
+      "matchedCensus2011Villages": 19951,
+      "coveragePercent": 96.6
     },
     {
-      "excelRowNumber": 3424,
-      "census_2011_code": "600556",
-      "sourceVillageName": "Timmapur",
-      "sourceDistrict": "Raichur",
-      "sourceSubdistrict": "Devadurga",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "23",
+      "state_name": "Madhya Pradesh",
+      "lgdVillages": 57497,
+      "matchedCensus2011Villages": 54853,
+      "coveragePercent": 95.4
     },
     {
-      "excelRowNumber": 5129,
-      "census_2011_code": "602264",
-      "sourceVillageName": "Bommarsikoppa",
-      "sourceDistrict": "Dharwad",
-      "sourceSubdistrict": "Dharwad",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "24",
+      "state_name": "Gujarat",
+      "lgdVillages": 19201,
+      "matchedCensus2011Villages": 18222,
+      "coveragePercent": 94.9
     },
     {
-      "excelRowNumber": 5549,
-      "census_2011_code": "602686",
-      "sourceVillageName": "Konda (Haliyal)",
-      "sourceDistrict": "Uttara Kannada",
-      "sourceSubdistrict": "Supa",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "27",
+      "state_name": "Maharashtra",
+      "lgdVillages": 44930,
+      "matchedCensus2011Villages": 42691,
+      "coveragePercent": 95
     },
     {
-      "excelRowNumber": 5562,
-      "census_2011_code": "602699",
-      "sourceVillageName": "Khodli",
-      "sourceDistrict": "Uttara Kannada",
-      "sourceSubdistrict": "Supa",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "28",
+      "state_name": "Andhra Pradesh",
+      "lgdVillages": 17957,
+      "matchedCensus2011Villages": 17323,
+      "coveragePercent": 96.5
     },
     {
-      "excelRowNumber": 6814,
-      "census_2011_code": "603962",
-      "sourceVillageName": "Ibrahimpur",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Shiggaon",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "29",
+      "state_name": "Karnataka",
+      "lgdVillages": 30775,
+      "matchedCensus2011Villages": 29123,
+      "coveragePercent": 94.6
     },
     {
-      "excelRowNumber": 6815,
-      "census_2011_code": "603963",
-      "sourceVillageName": "Sadashivapeth",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Shiggaon",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "30",
+      "state_name": "Goa",
+      "lgdVillages": 429,
+      "matchedCensus2011Villages": 334,
+      "coveragePercent": 77.9
     },
     {
-      "excelRowNumber": 6926,
-      "census_2011_code": "604074",
-      "sourceVillageName": "Sivajipur",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Hangal",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "31",
+      "state_name": "Lakshadweep",
+      "lgdVillages": 27,
+      "matchedCensus2011Villages": 21,
+      "coveragePercent": 77.8
     },
     {
-      "excelRowNumber": 6951,
-      "census_2011_code": "604099",
-      "sourceVillageName": "Basavanagara",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Hangal",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "32",
+      "state_name": "Kerala",
+      "lgdVillages": 1666,
+      "matchedCensus2011Villages": 1018,
+      "coveragePercent": 61.1
     },
     {
-      "excelRowNumber": 6985,
-      "census_2011_code": "604133",
-      "sourceVillageName": "Ajagundikoppa",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Hangal",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "33",
+      "state_name": "Tamil Nadu",
+      "lgdVillages": 18681,
+      "matchedCensus2011Villages": 15961,
+      "coveragePercent": 85.4
     },
     {
-      "excelRowNumber": 7123,
-      "census_2011_code": "604271",
-      "sourceVillageName": "Hulyala",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Haveri",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "34",
+      "state_name": "Puducherry",
+      "lgdVillages": 129,
+      "matchedCensus2011Villages": 89,
+      "coveragePercent": 69
     },
     {
-      "excelRowNumber": 7204,
-      "census_2011_code": "604352",
-      "sourceVillageName": "Ningapur",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Hirekerur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "35",
+      "state_name": "Andaman And Nicobar Islands",
+      "lgdVillages": 559,
+      "matchedCensus2011Villages": 555,
+      "coveragePercent": 99.3
     },
     {
-      "excelRowNumber": 7267,
-      "census_2011_code": "604415",
-      "sourceVillageName": "Sevalayanagar",
-      "sourceDistrict": "Haveri",
-      "sourceSubdistrict": "Hirekerur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "36",
+      "state_name": "Telangana",
+      "lgdVillages": 11450,
+      "matchedCensus2011Villages": 10434,
+      "coveragePercent": 91.1
     },
     {
-      "excelRowNumber": 7585,
-      "census_2011_code": "604735",
-      "sourceVillageName": "Seetharama Tanda",
-      "sourceDistrict": "Bellary",
-      "sourceSubdistrict": "Hospet",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "37",
+      "state_name": "Ladakh",
+      "lgdVillages": 248,
+      "matchedCensus2011Villages": 238,
+      "coveragePercent": 96
     },
     {
-      "excelRowNumber": 7808,
-      "census_2011_code": "604958",
-      "sourceVillageName": "Ramanmalai Block (F)",
-      "sourceDistrict": "Bellary",
-      "sourceSubdistrict": "Sandur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "state_code": "38",
+      "state_name": "The Dadra And Nagar Haveli And Daman And Diu",
+      "lgdVillages": 101,
+      "matchedCensus2011Villages": 81,
+      "coveragePercent": 80.2
+    }
+  ],
+  "perFileSummary": [
+    {
+      "file": "DH_2011_DCHB_Village_Release_0100.xlsx",
+      "rawRows": 6553,
+      "matched": 6343,
+      "ambiguous": 0,
+      "unmatched": 210,
+      "seconds": 5.6
     },
     {
-      "excelRowNumber": 7809,
-      "census_2011_code": "604959",
-      "sourceVillageName": "North Eastern Block(F)",
-      "sourceDistrict": "Bellary",
-      "sourceSubdistrict": "Sandur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0200.xlsx",
+      "rawRows": 20690,
+      "matched": 20661,
+      "ambiguous": 0,
+      "unmatched": 29,
+      "seconds": 16.7
     },
     {
-      "excelRowNumber": 7810,
-      "census_2011_code": "604960",
-      "sourceVillageName": "Donimalai (F)",
-      "sourceDistrict": "Bellary",
-      "sourceSubdistrict": "Sandur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0300.xlsx",
+      "rawRows": 12581,
+      "matched": 12581,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 10.4
     },
     {
-      "excelRowNumber": 7811,
-      "census_2011_code": "604961",
-      "sourceVillageName": "Swamymalai Block (F)",
-      "sourceDistrict": "Bellary",
-      "sourceSubdistrict": "Sandur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0400.xlsx",
+      "rawRows": 5,
+      "matched": 0,
+      "ambiguous": 0,
+      "unmatched": 5,
+      "seconds": 0.2
     },
     {
-      "excelRowNumber": 8427,
-      "census_2011_code": "605580",
-      "sourceVillageName": "Sevapura",
-      "sourceDistrict": "Chitradurga",
-      "sourceSubdistrict": "Chitradurga",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0500.xlsx",
+      "rawRows": 16792,
+      "matched": 16789,
+      "ambiguous": 2,
+      "unmatched": 1,
+      "seconds": 14
     },
     {
-      "excelRowNumber": 9062,
-      "census_2011_code": "606217",
-      "sourceVillageName": "Sarkari Vasana",
-      "sourceDistrict": "Davanagere",
-      "sourceSubdistrict": "Harihar",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0600.xlsx",
+      "rawRows": 6841,
+      "matched": 6805,
+      "ambiguous": 0,
+      "unmatched": 36,
+      "seconds": 5.7
     },
     {
-      "excelRowNumber": 13342,
-      "census_2011_code": "610523",
-      "sourceVillageName": "Doddahalli",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0700.xlsx",
+      "rawRows": 112,
+      "matched": 102,
+      "ambiguous": 0,
+      "unmatched": 10,
+      "seconds": 0.3
     },
     {
-      "excelRowNumber": 13347,
-      "census_2011_code": "610528",
-      "sourceVillageName": "Yellappanayakanahalli",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0800.xlsx",
+      "rawRows": 44672,
+      "matched": 44670,
+      "ambiguous": 0,
+      "unmatched": 2,
+      "seconds": 39.2
     },
     {
-      "excelRowNumber": 13349,
-      "census_2011_code": "610530",
-      "sourceVillageName": "Megalapalya",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_0900.xlsx",
+      "rawRows": 106774,
+      "matched": 106771,
+      "ambiguous": 3,
+      "unmatched": 0,
+      "seconds": 93.8
     },
     {
-      "excelRowNumber": 13364,
-      "census_2011_code": "610545",
-      "sourceVillageName": "Lingadahalli",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1000.xlsx",
+      "rawRows": 44874,
+      "matched": 44874,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 34.6
     },
     {
-      "excelRowNumber": 13409,
-      "census_2011_code": "610590",
-      "sourceVillageName": "Indiranagar",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1200.xlsx",
+      "rawRows": 5589,
+      "matched": 5480,
+      "ambiguous": 0,
+      "unmatched": 109,
+      "seconds": 4.6
     },
     {
-      "excelRowNumber": 13455,
-      "census_2011_code": "610636",
-      "sourceVillageName": "Roopa",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1300.xlsx",
+      "rawRows": 1428,
+      "matched": 1285,
+      "ambiguous": 0,
+      "unmatched": 143,
+      "seconds": 1.2
     },
     {
-      "excelRowNumber": 13482,
-      "census_2011_code": "610663",
-      "sourceVillageName": "Bodarahalli",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Pavagada",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1400.xlsx",
+      "rawRows": 2581,
+      "matched": 2365,
+      "ambiguous": 5,
+      "unmatched": 211,
+      "seconds": 2.4
     },
     {
-      "excelRowNumber": 13706,
-      "census_2011_code": "610887",
-      "sourceVillageName": "Hosakote",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Madhugiri",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1500.xlsx",
+      "rawRows": 830,
+      "matched": 616,
+      "ambiguous": 0,
+      "unmatched": 214,
+      "seconds": 0.8
     },
     {
-      "excelRowNumber": 13711,
-      "census_2011_code": "610892",
-      "sourceVillageName": "Bandenahalli",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Madhugiri",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1600.xlsx",
+      "rawRows": 875,
+      "matched": 826,
+      "ambiguous": 0,
+      "unmatched": 49,
+      "seconds": 0.8
     },
     {
-      "excelRowNumber": 14283,
-      "census_2011_code": "611464",
-      "sourceVillageName": "Aralihalli",
-      "sourceDistrict": "Tumkur",
-      "sourceSubdistrict": "Tumkur",
-      "reason": "CENSUS_2011_CODE_NOT_IN_CURRENT_LGD"
+      "file": "DH_2011_DCHB_Village_Release_1700.xlsx",
+      "rawRows": 6839,
+      "matched": 6776,
+      "ambiguous": 0,
+      "unmatched": 63,
+      "seconds": 5.3
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_1800.xlsx",
+      "rawRows": 26395,
+      "matched": 26129,
+      "ambiguous": 0,
+      "unmatched": 266,
+      "seconds": 21.1
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_1900.xlsx",
+      "rawRows": 40218,
+      "matched": 40188,
+      "ambiguous": 0,
+      "unmatched": 15,
+      "seconds": 32.7
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2000.xlsx",
+      "rawRows": 32394,
+      "matched": 32186,
+      "ambiguous": 16,
+      "unmatched": 192,
+      "seconds": 25.9
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2100.xlsx",
+      "rawRows": 51313,
+      "matched": 49630,
+      "ambiguous": 0,
+      "unmatched": 1681,
+      "seconds": 40.2
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2200.xlsx",
+      "rawRows": 20126,
+      "matched": 19951,
+      "ambiguous": 0,
+      "unmatched": 175,
+      "seconds": 15.7
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2300.xlsx",
+      "rawRows": 54903,
+      "matched": 54853,
+      "ambiguous": 1,
+      "unmatched": 49,
+      "seconds": 45.1
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2400.xlsx",
+      "rawRows": 18225,
+      "matched": 18222,
+      "ambiguous": 0,
+      "unmatched": 3,
+      "seconds": 14.7
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2500.xlsx",
+      "rawRows": 19,
+      "matched": 19,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 0.2
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2600.xlsx",
+      "rawRows": 65,
+      "matched": 62,
+      "ambiguous": 0,
+      "unmatched": 3,
+      "seconds": 0.2
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2700.xlsx",
+      "rawRows": 43665,
+      "matched": 42691,
+      "ambiguous": 6,
+      "unmatched": 968,
+      "seconds": 36
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2800.xlsx",
+      "rawRows": 27800,
+      "matched": 27757,
+      "ambiguous": 1,
+      "unmatched": 42,
+      "seconds": 23
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_2900.xlsx",
+      "rawRows": 29340,
+      "matched": 29123,
+      "ambiguous": 0,
+      "unmatched": 217,
+      "seconds": 25
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_3000.xlsx",
+      "rawRows": 334,
+      "matched": 334,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 0.4
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_3100.xlsx",
+      "rawRows": 21,
+      "matched": 21,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 0.1
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_3200.xlsx",
+      "rawRows": 1018,
+      "matched": 1018,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 1
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_3300.xlsx",
+      "rawRows": 15979,
+      "matched": 15961,
+      "ambiguous": 0,
+      "unmatched": 18,
+      "seconds": 13.4
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_3400.xlsx",
+      "rawRows": 90,
+      "matched": 89,
+      "ambiguous": 0,
+      "unmatched": 1,
+      "seconds": 0.2
+    },
+    {
+      "file": "DH_2011_DCHB_Village_Release_3500.xlsx",
+      "rawRows": 555,
+      "matched": 555,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "seconds": 0.5
     }
   ]
 }

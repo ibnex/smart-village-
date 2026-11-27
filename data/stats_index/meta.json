@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-11-27T11:39:10.736Z",
+  "source": "Census of India 2011 — District Census Handbook (DCHB) Village Directory (censusindia.gov.in, GODL)",
+  "matchingPolicy": "Strict 1-to-1 official Census 2011 Village Code -> Official LGD village_code (zero silent name guessing)",
+  "tupleOrder": [
+    "totalPopulation",
+    "totalHouseholds",
+    "malePopulation",
+    "femalePopulation",
+    "hospitalsCount",
+    "schoolsCount"
+  ],
+  "shardCount": 64,
+  "statesCovered": 34,
+  "totalMatchedVillages": 635733,
+  "totalAmbiguousExcluded": 34,
+  "totalUnmatchedExcluded": 4712,
+  "indexSizeMB": 18.48,
+  "stateCoverage": [
+    {
+      "state_code": "1",
+      "state_name": "Jammu And Kashmir",
+      "lgdVillages": 6857,
+      "matchedCensus2011Villages": 6105,
+      "coveragePercent": 89
+    },
+    {
+      "state_code": "2",
+      "state_name": "Himachal Pradesh",
+      "lgdVillages": 21595,
+      "matchedCensus2011Villages": 20661,
+      "coveragePercent": 95.7
+    },
+    {
+      "state_code": "3",
+      "state_name": "Punjab",
+      "lgdVillages": 13014,
+      "matchedCensus2011Villages": 12581,
+      "coveragePercent": 96.7
+    },
+    {
+      "state_code": "5",
+      "state_name": "Uttarakhand",
+      "lgdVillages": 17343,
+      "matchedCensus2011Villages": 16789,
+      "coveragePercent": 96.8
+    },
+    {
+      "state_code": "6",
+      "state_name": "Haryana",
+      "lgdVillages": 7090,
+      "matchedCensus2011Villages": 6805,
+      "coveragePercent": 96
+    },
+    {
+      "state_code": "7",
+      "state_name": "Delhi",
+      "lgdVillages": 353,
+      "matchedCensus2011Villages": 102,
+      "coveragePercent": 28.9
+    },
+    {
+      "state_code": "8",
+      "state_name": "Rajasthan",
+      "lgdVillages": 52588,
+      "matchedCensus2011Villages": 44670,
+      "coveragePercent": 84.9
+    },
+    {
+      "state_code": "9",
+      "state_name": "Uttar Pradesh",
+      "lgdVillages": 110295,
+      "matchedCensus2011Villages": 106771,
+      "coveragePercent": 96.8
+    },
+    {
+      "state_code": "10",
+      "state_name": "Bihar",
+      "lgdVillages": 48927,
+      "matchedCensus2011Villages": 44874,
+      "coveragePercent": 91.7
+    },
+    {
+      "state_code": "11",
+      "state_name": "Sikkim",
+      "lgdVillages": 485,
+      "matchedCensus2011Villages": 0,
+      "coveragePercent": 0
+    },
+    {
+      "state_code": "12",
+      "state_name": "Arunachal Pradesh",
+      "lgdVillages": 5491,
+      "matchedCensus2011Villages": 5480,
+      "coveragePercent": 99.8
+    },
+    {
+      "state_code": "13",
+      "state_name": "Nagaland",
+      "lgdVillages": 1570,
+      "matchedCensus2011Villages": 1285,
+      "coveragePercent": 81.8
+    },
+    {
+      "state_code": "14",
+      "state_name": "Manipur",
+      "lgdVillages": 3850,
+      "matchedCensus2011Villages": 2365,
+      "coveragePercent": 61.4
+    },
+    {
+      "state_code": "15",
+      "state_name": "Mizoram",
+      "lgdVillages": 887,
+      "matchedCensus2011Villages": 616,
+      "coveragePercent": 69.4
+    },
+    {
+      "state_code": "16",
+      "state_name": "Tripura",
+      "lgdVillages": 898,
+      "matchedCensus2011Villages": 826,
+      "coveragePercent": 92
+    },
+    {
+      "state_code": "17",
+      "state_name": "Meghalaya",
+      "lgdVillages": 7200,
+      "matchedCensus2011Villages": 6776,
+      "coveragePercent": 94.1
+    },
+    {
+      "state_code": "18",
+      "state_name": "Assam",
+      "lgdVillages": 29422,
+      "matchedCensus2011Villages": 26129,
+      "coveragePercent": 88.8
+    },
+    {
+      "state_code": "19",
+      "state_name": "West Bengal",
+      "lgdVillages": 41005,
+      "matchedCensus2011Villages": 40188,
+      "coveragePercent": 98
+    },
+    {
+      "state_code": "20",
+      "state_name": "Jharkhand",
+      "lgdVillages": 32737,
+      "matchedCensus2011Villages": 32186,
+      "coveragePercent": 98.3
+    },
+    {
+      "state_code": "21",
+      "state_name": "Odisha",
+      "lgdVillages": 51800,
+      "matchedCensus2011Villages": 49630,
+      "coveragePercent": 95.8
+    },
+    {
+      "state_code": "22",
+      "state_name": "Chhattisgarh",
+      "lgdVillages": 20650,
+      "matchedCensus2011Villages": 19951,
+      "coveragePercent": 96.6
+    },
+    {
+      "state_code": "23",
+      "state_name": "Madhya Pradesh",
+      "lgdVillages": 57497,
+      "matchedCensus2011Villages": 54853,
+      "coveragePercent": 95.4
+    },
+    {
+      "state_code": "24",
+      "state_name": "Gujarat",
+      "lgdVillages": 19201,
+      "matchedCensus2011Villages": 18222,
+      "coveragePercent": 94.9
+    },
+    {
+      "state_code": "27",
+      "state_name": "Maharashtra",
+      "lgdVillages": 44930,
+      "matchedCensus2011Villages": 42691,
+      "coveragePercent": 95
+    },
+    {
+      "state_code": "28",
+      "state_name": "Andhra Pradesh",
+      "lgdVillages": 17957,
+      "matchedCensus2011Villages": 17323,
+      "coveragePercent": 96.5
+    },
+    {
+      "state_code": "29",
+      "state_name": "Karnataka",
+      "lgdVillages": 30775,
+      "matchedCensus2011Villages": 29123,
+      "coveragePercent": 94.6
+    },
+    {
+      "state_code": "30",
+      "state_name": "Goa",
+      "lgdVillages": 429,
+      "matchedCensus2011Villages": 334,
+      "coveragePercent": 77.9
+    },
+    {
+      "state_code": "31",
+      "state_name": "Lakshadweep",
+      "lgdVillages": 27,
+      "matchedCensus2011Villages": 21,
+      "coveragePercent": 77.8
+    },
+    {
+      "state_code": "32",
+      "state_name": "Kerala",
+      "lgdVillages": 1666,
+      "matchedCensus2011Villages": 1018,
+      "coveragePercent": 61.1
+    },
+    {
+      "state_code": "33",
+      "state_name": "Tamil Nadu",
+      "lgdVillages": 18681,
+      "matchedCensus2011Villages": 15961,
+      "coveragePercent": 85.4
+    },
+    {
+      "state_code": "34",
+      "state_name": "Puducherry",
+      "lgdVillages": 129,
+      "matchedCensus2011Villages": 89,
+      "coveragePercent": 69
+    },
+    {
+      "state_code": "35",
+      "state_name": "Andaman And Nicobar Islands",
+      "lgdVillages": 559,
+      "matchedCensus2011Villages": 555,
+      "coveragePercent": 99.3
+    },
+    {
+      "state_code": "36",
+      "state_name": "Telangana",
+      "lgdVillages": 11450,
+      "matchedCensus2011Villages": 10434,
+      "coveragePercent": 91.1
+    },
+    {
+      "state_code": "37",
+      "state_name": "Ladakh",
+      "lgdVillages": 248,
+      "matchedCensus2011Villages": 238,
+      "coveragePercent": 96
+    },
+    {
+      "state_code": "38",
+      "state_name": "The Dadra And Nagar Haveli And Daman And Diu",
+      "lgdVillages": 101,
+      "matchedCensus2011Villages": 81,
+      "coveragePercent": 80.2
+    }
+  ]
+}

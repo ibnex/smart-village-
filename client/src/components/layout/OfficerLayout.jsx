@@ -9,6 +9,7 @@ import {
   ClipboardList,
   FolderKanban,
   History,
+  KeyRound,
   Languages,
   LayoutDashboard,
   LogOut,
@@ -29,7 +30,8 @@ const OFFICER_NAV = [
   { to: '/officer/statistics', labelKey: 'nav.villageStatistics', icon: BarChart3 },
   { to: '/officer/statistics/history', labelKey: 'nav.correctionHistory', icon: History },
   { to: '/officer/notifications', labelKey: 'nav.notifications', icon: Bell },
-  { to: '/officer/language', labelKey: 'common.language', icon: Languages }
+  { to: '/officer/language', labelKey: 'common.language', icon: Languages },
+  { to: '/officer/account', labelKey: 'nav.accountSecurity', icon: KeyRound }
 ];
 
 export function OfficerLayout({ children }) {

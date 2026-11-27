@@ -11,6 +11,7 @@ import {
   FolderKanban,
   Home,
   Hospital,
+  KeyRound,
   Languages,
   LogOut,
   MapPin,
@@ -91,6 +92,15 @@ export function CitizenLayout({ children }) {
                   {unreadCount}
                 </span>
               )}
+            </Link>
+
+            <Link
+              to="/citizen/account"
+              aria-label={t('nav.accountSecurity')}
+              title={t('nav.accountSecurity')}
+              className="hidden h-10 w-10 items-center justify-center rounded-civic border border-border bg-canvas text-navy-900 transition hover:bg-subtle lg:flex"
+            >
+              <KeyRound className="h-4 w-4" />
             </Link>
 
             <Link
@@ -223,7 +233,8 @@ export function CitizenLayout({ children }) {
                 { to: '/citizen/facilities', labelKey: 'nav.schoolsHospitals', icon: Hospital },
                 { to: '/citizen/my-complaints', labelKey: 'nav.myComplaints', icon: FileText },
                 { to: '/citizen/notifications', labelKey: 'nav.notifications', icon: Bell },
-                { to: '/citizen/language', labelKey: 'nav.languagePrefs', icon: Languages }
+                { to: '/citizen/language', labelKey: 'nav.languagePrefs', icon: Languages },
+                { to: '/citizen/account', labelKey: 'nav.accountSecurity', icon: KeyRound }
               ].map(({ to, labelKey, icon: Icon }) => (
                 <Link
                   key={to}

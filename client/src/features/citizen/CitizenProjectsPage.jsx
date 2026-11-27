@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { CitizenLayout } from '../../components/layout/CitizenLayout';
 import { EmptyState, ErrorState, PageHeader, SkeletonCard } from '../../components/ui/States';
 import { Card } from '../../components/ui/Card';
-import { Select } from '../../components/ui/Input';
+import { Input, Select } from '../../components/ui/Input';
 import { StatusBadge } from '../../components/ui/Badge';
 import {
   PROJECT_STATUSES,
@@ -16,12 +17,21 @@ import {
 import { api, getApiErrorMessage } from '../../lib/api';
 
 export function CitizenProjectsPage() {
+  const { t } = useTranslation();
   const [statusFilter, setStatusFilter] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['projects', 'citizen', statusFilter],
+    queryKey: ['projects', 'citizen', statusFilter, searchQuery.trim()],
     queryFn: async () =>
-      (await api.get('/projects', { params: { status: statusFilter || undefined } })).data.data.projects
+      (
+        await api.get('/projects', {
+          params: {
+            status: statusFilter || undefined,
+            q: searchQuery.trim() || undefined
+          }
+        })
+      ).data.data.projects
   });
 
   const projects = data || [];
@@ -34,7 +44,14 @@ export function CitizenProjectsPage() {
         description="Read-only transparency tracker for development initiatives led by your Village Officer."
       />
 
-      <div className="mb-5 max-w-xs">
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-2xl">
+        <Input
+          label={t('complaints.searchProjectsLabel')}
+          type="search"
+          placeholder={t('complaints.searchProjectsPlaceholder')}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
         <Select label="Filter by Status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="">All project statuses</option>
           {PROJECT_STATUSES.map((s) => (

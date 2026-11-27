@@ -6,6 +6,7 @@ import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ROLES } from '../utils/enums.js';
 import {
+  changePasswordSchema,
   loginSchema,
   officerReapplySchema,
   registerCitizenSchema,
@@ -53,6 +54,14 @@ router.patch(
   requireAuth,
   validate({ body: updateLanguageSchema }),
   asyncHandler(authController.updateMyLanguage)
+);
+
+router.patch(
+  '/me/password',
+  authRateLimiter,
+  requireAuth,
+  validate({ body: changePasswordSchema }),
+  asyncHandler(authController.changeMyPassword)
 );
 
 export default router;

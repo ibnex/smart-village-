@@ -6,7 +6,7 @@ import { PlusCircle, ShieldAlert } from 'lucide-react';
 import { CitizenLayout } from '../../components/layout/CitizenLayout';
 import { EmptyState, ErrorState, PageHeader, SkeletonCard } from '../../components/ui/States';
 import { Card } from '../../components/ui/Card';
-import { Select } from '../../components/ui/Input';
+import { Input, Select } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { StatusBadge } from '../../components/ui/Badge';
 import {
@@ -22,13 +22,18 @@ export function AllVillageComplaintsPage() {
   const { t } = useTranslation();
   const [statusFilter, setStatusFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['complaints', 'public', statusFilter, categoryFilter],
+    queryKey: ['complaints', 'public', statusFilter, categoryFilter, searchQuery.trim()],
     queryFn: async () =>
       (
         await api.get('/complaints/public', {
-          params: { status: statusFilter || undefined, category: categoryFilter || undefined }
+          params: {
+            status: statusFilter || undefined,
+            category: categoryFilter || undefined,
+            q: searchQuery.trim() || undefined
+          }
         })
       ).data.data.complaints
   });
@@ -56,7 +61,14 @@ export function AllVillageComplaintsPage() {
         <span>Showing public village complaints only. Complainant identity is never exposed.</span>
       </div>
 
-      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-xl">
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <Input
+          label={t('complaints.searchLabel')}
+          type="search"
+          placeholder={t('complaints.searchPlaceholder')}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
         <Select label={t('complaints.filterStatus')} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="">{t('complaints.allStatuses')}</option>
           {COMPLAINT_STATUSES.map((s) => (
@@ -80,7 +92,7 @@ export function AllVillageComplaintsPage() {
           title="No public complaints found"
           description="Try clearing your filters or raise a new complaint if there is an unresolved civic issue."
           action={
-            <Button variant="secondary" onClick={() => { setStatusFilter(''); setCategoryFilter(''); }}>
+            <Button variant="secondary" onClick={() => { setStatusFilter(''); setCategoryFilter(''); setSearchQuery(''); }}>
               {t('common.resetFilters')}
             </Button>
           }

@@ -62,3 +62,18 @@ export const loginSchema = z.object({
 export const updateLanguageSchema = z.object({
   preferredLanguage: z.enum(LANGUAGES)
 });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Current password is required.').max(128),
+    newPassword: passwordSchema,
+    confirmNewPassword: z.string()
+  })
+  .refine((d) => d.newPassword === d.confirmNewPassword, {
+    path: ['confirmNewPassword'],
+    message: 'New passwords do not match.'
+  })
+  .refine((d) => d.newPassword !== d.currentPassword, {
+    path: ['newPassword'],
+    message: 'New password must be different from your current password.'
+  });

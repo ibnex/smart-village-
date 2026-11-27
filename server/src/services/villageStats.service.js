@@ -5,18 +5,71 @@ import { StatisticCorrection } from '../models/StatisticCorrection.js';
 import { STATISTIC_FIELDS } from '../utils/enums.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_STATS_INDEX_DIR = path.resolve(__dirname, '../../../data/stats_index');
 const DEFAULT_MATCHED_STATS_PATH = path.resolve(__dirname, '../../../data/village_statistics_matched.json');
+const SHARD_COUNT = 64;
+const MAX_CACHED_SHARDS = 16;
+
+function computeShardId(villageCode) {
+  let hash = 0;
+  const s = String(villageCode || '').trim();
+  for (let i = 0; i < s.length; i++) {
+    hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+  }
+  return String(hash % SHARD_COUNT).padStart(2, '0');
+}
+
+function decodeTuple(val) {
+  if (Array.isArray(val) && val.length >= 6) {
+    return {
+      totalPopulation: val[0],
+      totalHouseholds: val[1],
+      malePopulation: val[2],
+      femalePopulation: val[3],
+      hospitalsCount: val[4],
+      schoolsCount: val[5]
+    };
+  }
+  if (val && typeof val === 'object') return val;
+  return null;
+}
 
 export class VillageStatsService {
-  constructor({ matchedStatsPath = DEFAULT_MATCHED_STATS_PATH } = {}) {
+  constructor({
+    statsIndexDir = DEFAULT_STATS_INDEX_DIR,
+    matchedStatsPath = DEFAULT_MATCHED_STATS_PATH,
+    useShardedIndex = true
+  } = {}) {
+    this.statsIndexDir = statsIndexDir;
     this.matchedStatsPath = matchedStatsPath;
+    this.useShardedIndex = useShardedIndex && statsIndexDir !== null;
     this.baselineByVillageCode = new Map();
+    this.shardCache = new Map();
+    this.meta = null;
+    this.mode = null; // 'sharded' | 'json' | 'none'
     this.loaded = false;
     this.sourceFileAvailable = false;
   }
 
   async ensureLoaded() {
     if (this.loaded) return;
+
+    // 1. Prefer low-RAM 64-shard pan-India stats index when available (unless custom matchedStatsPath was explicitly passed)
+    const isCustomJsonOnly = this.matchedStatsPath !== DEFAULT_MATCHED_STATS_PATH;
+    if (this.useShardedIndex && !isCustomJsonOnly) {
+      try {
+        const metaRaw = await fs.readFile(path.join(this.statsIndexDir, 'meta.json'), 'utf8');
+        this.meta = JSON.parse(metaRaw);
+        this.mode = 'sharded';
+        this.sourceFileAvailable = true;
+        this.loaded = true;
+        return;
+      } catch {
+        // Fall through to single-file matched JSON
+      }
+    }
+
+    // 2. Fallback to single-file matched JSON
     try {
       const raw = JSON.parse(await fs.readFile(this.matchedStatsPath, 'utf8'));
       const records = Array.isArray(raw.records) ? raw.records : [];
@@ -25,16 +78,47 @@ export class VillageStatsService {
           this.baselineByVillageCode.set(String(rec.village_code).trim(), rec.statistics);
         }
       }
+      this.mode = 'json';
       this.sourceFileAvailable = true;
     } catch {
+      this.mode = 'none';
       this.sourceFileAvailable = false;
     }
     this.loaded = true;
   }
 
+  async loadShard(shardId) {
+    if (this.shardCache.has(shardId)) {
+      const cached = this.shardCache.get(shardId);
+      this.shardCache.delete(shardId);
+      this.shardCache.set(shardId, cached);
+      return cached;
+    }
+
+    try {
+      const shardPath = path.join(this.statsIndexDir, `shard_${shardId}.json`);
+      const parsed = JSON.parse(await fs.readFile(shardPath, 'utf8'));
+      if (this.shardCache.size >= MAX_CACHED_SHARDS) {
+        const oldestKey = this.shardCache.keys().next().value;
+        this.shardCache.delete(oldestKey);
+      }
+      this.shardCache.set(shardId, parsed);
+      return parsed;
+    } catch {
+      return {};
+    }
+  }
+
   async getBaselineForVillage(villageId) {
     await this.ensureLoaded();
-    return this.baselineByVillageCode.get(String(villageId).trim()) || null;
+    const key = String(villageId || '').trim();
+    if (!key) return null;
+
+    if (this.mode === 'sharded') {
+      const shard = await this.loadShard(computeShardId(key));
+      return decodeTuple(shard[key]);
+    }
+    return this.baselineByVillageCode.get(key) || null;
   }
 
   async getEffectiveStatistics(villageId) {
@@ -113,3 +197,4 @@ export class VillageStatsService {
 }
 
 export const villageStatsService = new VillageStatsService();
+export { computeShardId };

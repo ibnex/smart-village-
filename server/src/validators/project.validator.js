@@ -9,6 +9,7 @@ const isoDateString = z
 export const listProjectsQuerySchema = z.object({
   status: z.enum(PROJECT_STATUSES).optional(),
   category: z.enum(PROJECT_CATEGORIES).optional(),
+  q: z.string().trim().max(100).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20)
 });

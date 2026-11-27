@@ -36,6 +36,7 @@ export const createComplaintSchema = z
 export const listPublicComplaintsQuerySchema = z.object({
   status: z.enum(COMPLAINT_STATUSES).optional(),
   category: z.enum(COMPLAINT_CATEGORIES).optional(),
+  q: z.string().trim().max(100).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20)
 });
@@ -43,6 +44,7 @@ export const listPublicComplaintsQuerySchema = z.object({
 export const listMyComplaintsQuerySchema = z.object({
   visibility: z.enum(['all', 'public', 'private']).default('all'),
   status: z.enum(COMPLAINT_STATUSES).optional(),
+  q: z.string().trim().max(100).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20)
 });
@@ -51,6 +53,7 @@ export const listOfficerComplaintsQuerySchema = z.object({
   status: z.enum(COMPLAINT_STATUSES).optional(),
   category: z.enum(COMPLAINT_CATEGORIES).optional(),
   visibility: z.enum(['all', 'public', 'private']).default('all'),
+  q: z.string().trim().max(100).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20)
 });

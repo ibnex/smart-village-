@@ -143,9 +143,13 @@ export async function createComplaint(req, res) {
   });
 }
 
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export async function listPublicVillageComplaints(req, res) {
   const villageId = req.user.villageId;
-  const { status, category, page, limit } = req.query;
+  const { status, category, q, page, limit } = req.query;
 
   const filter = {
     villageId,
@@ -154,6 +158,17 @@ export async function listPublicVillageComplaints(req, res) {
   };
   if (status) filter.status = status;
   if (category) filter.category = category;
+  if (q) {
+    const regex = new RegExp(escapeRegex(q), 'i');
+    // Strictly exclude complainant PII fields on public search
+    filter.$or = [
+      { complaintNumber: regex },
+      { description: regex },
+      { areaLocality: regex },
+      { nearbyLandmark: regex },
+      { otherCategoryText: regex }
+    ];
+  }
 
   const skip = (page - 1) * limit;
   const [items, total] = await Promise.all([
@@ -173,7 +188,7 @@ export async function listPublicVillageComplaints(req, res) {
 }
 
 export async function listMyComplaints(req, res) {
-  const { visibility, status, page, limit } = req.query;
+  const { visibility, status, q, page, limit } = req.query;
 
   const filter = {
     villageId: req.user.villageId,
@@ -182,6 +197,17 @@ export async function listMyComplaints(req, res) {
   };
   if (visibility !== 'all') filter.visibility = visibility;
   if (status) filter.status = status;
+  if (q) {
+    const regex = new RegExp(escapeRegex(q), 'i');
+    filter.$or = [
+      { complaintNumber: regex },
+      { description: regex },
+      { areaLocality: regex },
+      { nearbyLandmark: regex },
+      { additionalDirections: regex },
+      { otherCategoryText: regex }
+    ];
+  }
 
   const skip = (page - 1) * limit;
   const [items, total] = await Promise.all([
@@ -198,7 +224,7 @@ export async function listMyComplaints(req, res) {
 }
 
 export async function listOfficerComplaints(req, res) {
-  const { status, category, visibility, page, limit } = req.query;
+  const { status, category, visibility, q, page, limit } = req.query;
 
   const filter = {
     villageId: req.user.villageId,
@@ -207,6 +233,18 @@ export async function listOfficerComplaints(req, res) {
   if (status) filter.status = status;
   if (category) filter.category = category;
   if (visibility !== 'all') filter.visibility = visibility;
+  if (q) {
+    const regex = new RegExp(escapeRegex(q), 'i');
+    filter.$or = [
+      { complaintNumber: regex },
+      { description: regex },
+      { areaLocality: regex },
+      { nearbyLandmark: regex },
+      { additionalDirections: regex },
+      { otherCategoryText: regex },
+      { citizenNameSnapshot: regex }
+    ];
+  }
 
   const skip = (page - 1) * limit;
   const [items, total] = await Promise.all([

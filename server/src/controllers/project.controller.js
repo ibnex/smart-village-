@@ -28,14 +28,22 @@ function serializeProject(doc) {
   };
 }
 
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export async function listProjects(req, res) {
   // Always derive villageId from authenticated user
   const villageId = req.user.villageId;
-  const { status, category, page, limit } = req.query;
+  const { status, category, q, page, limit } = req.query;
 
   const filter = { villageId };
   if (status) filter.status = status;
   if (category) filter.category = category;
+  if (q) {
+    const regex = new RegExp(escapeRegex(q), 'i');
+    filter.$or = [{ projectName: regex }, { description: regex }];
+  }
 
   const skip = (page - 1) * limit;
 

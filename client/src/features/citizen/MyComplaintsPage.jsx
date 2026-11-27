@@ -6,6 +6,7 @@ import { PlusCircle } from 'lucide-react';
 import { CitizenLayout } from '../../components/layout/CitizenLayout';
 import { EmptyState, ErrorState, PageHeader, SkeletonCard } from '../../components/ui/States';
 import { Card } from '../../components/ui/Card';
+import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { StatusBadge, VisibilityBadge } from '../../components/ui/Badge';
 import { formatDate, getCategoryLabel } from '../../lib/constants';
@@ -14,10 +15,16 @@ import { api, getApiErrorMessage } from '../../lib/api';
 export function MyComplaintsPage() {
   const { t } = useTranslation();
   const [visibilityTab, setVisibilityTab] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['complaints', 'mine', visibilityTab],
-    queryFn: async () => (await api.get('/complaints/mine', { params: { visibility: visibilityTab } })).data.data.complaints
+    queryKey: ['complaints', 'mine', visibilityTab, searchQuery.trim()],
+    queryFn: async () =>
+      (
+        await api.get('/complaints/mine', {
+          params: { visibility: visibilityTab, q: searchQuery.trim() || undefined }
+        })
+      ).data.data.complaints
   });
 
   const mine = data || [];
@@ -43,19 +50,30 @@ export function MyComplaintsPage() {
         }
       />
 
-      <div className="mb-5 inline-flex rounded-civic border border-border bg-surface p-1">
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => setVisibilityTab(tab.key)}
-            className={`min-h-[38px] rounded px-4 text-xs font-semibold transition ${
-              visibilityTab === tab.key ? 'bg-navy-900 text-white' : 'text-ink-secondary hover:bg-subtle hover:text-ink-primary'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="inline-flex self-start rounded-civic border border-border bg-surface p-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setVisibilityTab(tab.key)}
+              className={`min-h-[38px] rounded px-4 text-xs font-semibold transition ${
+                visibilityTab === tab.key ? 'bg-navy-800 text-white' : 'text-ink-secondary hover:bg-subtle hover:text-ink-primary'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="w-full sm:max-w-xs">
+          <Input
+            type="search"
+            placeholder={t('complaints.searchPlaceholder')}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
       </div>
 
       {isLoading ? (

@@ -37,28 +37,29 @@ Corresponding metadata & manifest files are also preserved in `data/raw/`:
   - 10 Urban Sub-districts: `Chandigarh`, `New Delhi`, `Sadar Bazar`, `Jharia-Cum-Jorapokhar-Cum-Sindri`, `Lavaold`, `Amreli-City`, `Bhavnagar City`, `Vapi City`, `Godharacity`, `Valsad City`
 - **Deployment Performance Note:** Because parsing all 677,707 rows directly from a 55.16 MB `.xlsx` requires >2 GB heap, `scripts/build-location-directory.mjs` also supports `--state <code|name>` for single-state workbooks (e.g., Karnataka = 30,775 villages, ~2.5 MB) and Phase 6 will support a SheetJS-built server index cache for sub-second startup on low-RAM hosts like Render.
 
-## 4. Official Village Statistics Baseline (`data/village_statistics.xlsx`)
-- **Authoritative Source:** Census of India 2011 — District Census Handbook (DCHB) Village Directory, Office of the Registrar General & Census Commissioner, India (Ministry of Home Affairs, Government of India)
-- **State Imported:** Karnataka (State Code `29`, Series 30)
-- **Official Download URL:** `https://censusindia.gov.in/nada/index.php/catalog/624/download/2146/DH_2011_DCHB_Village_Release_2900.xlsx`
+## 4. Official Village Statistics Baseline — Pan-India (`data/stats_index/` & `data/village_statistics.xlsx`)
+- **Authoritative Source:** Census of India 2011 — District Census Handbook (DCHB) Village Directory (`DH_2011_DCHB_Village_Release_<SS>00.xlsx`), Office of the Registrar General & Census Commissioner, India (Ministry of Home Affairs, Government of India, `https://censusindia.gov.in/nada/`)
 - **License:** Government Open Data License – India (GODL)
-- **Download Date:** `2026-11-25`
-- **Preserved Raw Source File:** `data/raw/DH_2011_DCHB_Village_Release_2900.xlsx` (`55.47 MB`, untouched)
-  - **SHA-256:** `ac2ce0cb45f208e3d582e538340f73850e26c0494ef2e66184c8ea936d506671`
-- **Deterministic Matching Policy:** Matched strictly via official 6-digit Census 2011 Village Code (`village_census_2011_code` in LGD `villages.parquet`) + `state_code` -> official 2026 LGD `village_code`, with zero silent duplicate-name guessing.
-- **Reconciliation Summary (`data/village_reconciliation_report.json`):**
-  - Raw Census 2011 rows parsed: `29,340`
-  - **Matched villages:** `29,123` (`99.26%`)
-  - **Ambiguous excluded:** `0`
-  - **Unmatched excluded:** `217` (Census 2011 villages merged into urban bodies or retired before LGD 2026)
+- **Download Dates:** `2026-11-25` (Karnataka initial) & `2026-11-27` (Pan-India expansion across all 34 available State/UT DCHB Village Release workbooks; Sikkim `1100` does not have a DCHB Village Release `.xlsx` on NADA; Chandigarh `04` has `0` rural villages in LGD 2026)
+- **Post-2011 Split-State Deterministic Mapping:**
+  - Census 2011 `28` (Andhra Pradesh) → LGD `28` (Andhra Pradesh) & `36` (Telangana)
+  - Census 2011 `01` (Jammu & Kashmir) → LGD `01` (Jammu & Kashmir) & `37` (Ladakh)
+  - Census 2011 `25`/`26` (Daman & Diu / DNH) → LGD `38` (Dadra and Nagar Haveli and Daman and Diu)
+- **Deterministic Matching Policy:** Matched strictly 1-to-1 via official 6-digit Census 2011 Village Code (`village_census_2011_code` in LGD `villages.parquet`) + state code equivalence → official 2026 LGD `village_code`, with zero silent duplicate-name guessing.
+- **Pan-India Reconciliation Summary (`data/village_reconciliation_report.json`):**
+  - **States / UTs Covered:** `34` (out of `35` rural LGD States/UTs; Sikkim has no DCHB Village Release `.xlsx` on NADA)
+  - **Matched Villages (Exact 1-to-1):** **`635,733`** (`99.26%` of parsed Census 2011 villages)
+  - **Ambiguous Excluded:** `34`
+  - **Unmatched Excluded:** `4,712` (villages merged into urban bodies or retired between Census 2011 and LGD 2026)
 - **Field Aggregation Definitions:**
-  - `total_population`, `total_households`, `male_population`, `female_population`: Direct Census 2011 DCHB village columns (`Total Population of Village`, `Total Households`, `Total Male Population of Village`, `Total Female Population of Village`).
-  - `number_of_schools`: Sum of Government & Private Pre-Primary, Primary, Middle, Secondary, Senior Secondary, and Schools for Disabled `(Numbers)` columns.
-  - `number_of_hospitals`: Sum of human healthcare facility `(Numbers)` columns (CHC, PHC, PHSC, Maternity & Child Welfare, TB Clinic, Allopathic/Alternative Hospital, Dispensary, Mobile Health Clinic, Family Welfare Centre, Non-Govt Out/In-Patient & Charitable Medical Facilities; excludes veterinary hospitals, traditional healers, and medicine shops).
+  - `totalPopulation`, `totalHouseholds`, `malePopulation`, `femalePopulation`: Direct Census 2011 DCHB village columns (`Total Population of Village`, `Total Households`, `Total Male Population of Village`, `Total Female Population of Village`).
+  - `schoolsCount`: Sum of 12 Government & Private Pre-Primary, Primary, Middle, Secondary, Senior Secondary, and Schools for Disabled `(Numbers)` columns (dynamically header-verified per state workbook).
+  - `hospitalsCount`: Sum of 11 human healthcare facility `(Numbers)` columns (CHC, PHC, PHSC, Maternity & Child Welfare, TB Clinic, Allopathic/Alternative Hospital, Dispensary, Mobile Health Clinic, Family Welfare Centre, Non-Govt Medical Facilities; excludes veterinary hospitals, doctors/paramedics counts, traditional healers, and medicine shops).
 - **Generated Outputs:**
-  - `data/village_statistics.xlsx` (`4.70 MB`, sheets: `Village_Statistics` (`29,123` rows) and `Metadata`)
-  - `data/village_statistics_matched.json` (read directly by `server/src/services/villageStats.service.js`)
-  - `data/village_reconciliation_report.json`
+  - **`data/stats_index/` (`18.48 MB` across 64 JSON shards + `meta.json`):** Low-RAM sharded pan-India statistics index read directly by `server/src/services/villageStats.service.js` (`< 10 MB` heap via 16-shard LRU cache).
+  - `data/village_statistics.xlsx` (`4.70 MB`, Karnataka Excel export preserved for spreadsheet inspection)
+  - `data/raw/DH_2011_DCHB_Village_Release_2900.xlsx` (`55.47 MB`, untouched Karnataka raw sample, SHA-256 `ac2ce0cb45f208e3d582e538340f73850e26c0494ef2e66184c8ea936d506671`)
+  - `data/village_reconciliation_report.json` (full per-state coverage & reconciliation audit)
 
 ## 5. Separation of Concerns
 - **`data/village_location_directory.xlsx`** contains **only** the official administrative location hierarchy (`state_code`, `state_name`, `district_code`, `district_name`, `subdistrict_code`, `subdistrict_name`, `village_code`, `village_name`).

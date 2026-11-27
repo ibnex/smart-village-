@@ -32,6 +32,7 @@ import { OfficerCorrectionHistoryPage } from '../features/officer/OfficerCorrect
 
 import { NotificationsPage } from '../features/notifications/NotificationsPage';
 import { LanguagePreferencesPage } from '../features/notifications/LanguagePreferencesPage';
+import { AccountSecurityPage } from '../features/notifications/AccountSecurityPage';
 import { AdminOfficerRequestsPage } from '../features/admin/AdminOfficerRequestsPage';
 
 function RequireRole({ role, requireApprovedOfficer = false, children }) {
@@ -91,6 +92,7 @@ export function AppRouter() {
       <Route path="/citizen/projects/:id" element={<RequireRole role="citizen"><CitizenProjectDetailPage /></RequireRole>} />
       <Route path="/citizen/notifications" element={<RequireRole role="citizen"><NotificationsPage role="citizen" /></RequireRole>} />
       <Route path="/citizen/language" element={<RequireRole role="citizen"><LanguagePreferencesPage role="citizen" /></RequireRole>} />
+      <Route path="/citizen/account" element={<RequireRole role="citizen"><AccountSecurityPage role="citizen" /></RequireRole>} />
 
       {/* Approved Officer Routes */}
       <Route path="/officer" element={<RequireRole role="officer" requireApprovedOfficer><OfficerDashboardPage /></RequireRole>} />
@@ -105,6 +107,7 @@ export function AppRouter() {
       <Route path="/officer/statistics/history" element={<RequireRole role="officer" requireApprovedOfficer><OfficerCorrectionHistoryPage /></RequireRole>} />
       <Route path="/officer/notifications" element={<RequireRole role="officer" requireApprovedOfficer><NotificationsPage role="officer" /></RequireRole>} />
       <Route path="/officer/language" element={<RequireRole role="officer" requireApprovedOfficer><LanguagePreferencesPage role="officer" /></RequireRole>} />
+      <Route path="/officer/account" element={<RequireRole role="officer" requireApprovedOfficer><AccountSecurityPage role="officer" /></RequireRole>} />
 
       {/* Super Admin Routes */}
       <Route path="/admin/requests" element={<RequireRole role="super_admin"><AdminOfficerRequestsPage /></RequireRole>} />
